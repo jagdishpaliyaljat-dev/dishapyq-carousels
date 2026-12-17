@@ -1,0 +1,126 @@
+#!/usr/bin/env bash
+#
+# One entry point for the whole pipeline, so nothing has to know where the
+# engine is installed. Resolves its own location, which works identically in a
+# clone and in ~/.claude/plugins/cache/…, and writes output into the directory
+# you ran it from.
+#
+#   carousels setup                       install dependencies (first run only)
+#   carousels suggest --text "<brief>"    rank archetypes against a brief
+#   carousels check <runId> [--strict]    validate a plan
+#   carousels render <runId> [--slide N]  render clips + covers + manifest
+#   carousels preview [--matrix]          design stills, no video
+#   carousels gallery                     build gallery.html from rendered runs
+#   carousels studio                      open the Remotion studio
+#   carousels test                        self-test the design system
+#
+# Extra flags pass straight through to the underlying script.
+#
+# Targets bash 3.2 — that is what macOS still ships as /bin/bash, and a plugin
+# that only runs on Homebrew bash is a plugin that fails on a stock Mac.
+
+set -euo pipefail
+
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+engine="$(cd "$here/../engine" && pwd)"
+# captured before any subshell cd, so paths stay relative to where you invoked it
+invoked_from="$PWD"
+
+# Output goes where the user is, not where the code is.
+runs_dir="${CAROUSEL_RUNS_DIR:-$invoked_from/carousels}"
+
+die() { printf '%s\n' "$*" >&2; exit 1; }
+
+need_deps() {
+  if [ ! -d "$engine/node_modules" ]; then
+    die "Dependencies are not installed yet. Run:  carousels setup
+(One time, a few minutes — it pulls Remotion and a headless Chromium.)"
+  fi
+}
+
+# The scripts take the FIRST --runs-dir they see, so injecting ours
+# unconditionally would silently override a flag the caller passed.
+has_runs_dir() {
+  for a in "$@"; do
+    [ "$a" = "--runs-dir" ] && return 0
+  done
+  return 1
+}
+
+# Run an engine script, defaulting --runs-dir unless the caller set it.
+#
+# Deliberately does NOT cd into the engine: the scripts locate their own source
+# via __dirname, and staying put means a relative `--runs-dir examples` resolves
+# against the directory you typed it in rather than against the install path.
+#
+# The `${arr[@]+...}` form is how an empty array expands safely under `set -u`
+# in bash 3.2.
+run_engine() {
+  script="$1"; shift
+  extra=()
+  if ! has_runs_dir "$@"; then extra=(--runs-dir "$runs_dir"); fi
+  node "$engine/scripts/$script" ${extra[@]+"${extra[@]}"} "$@"
+}
+
+cmd="${1:-}"
+[ -n "$cmd" ] || die "Usage: carousels <setup|suggest|check|render|preview|gallery|studio|test> [args]"
+shift || true
+
+case "$cmd" in
+  setup)
+    command -v node >/dev/null || die "node is not on PATH. Node 20 or newer is required."
+    command -v ffmpeg >/dev/null || printf '%s\n' \
+      "Note: ffmpeg is not on PATH. Rendering works without it (Remotion bundles its own); only the contact-sheet step in the skill needs a system ffmpeg." >&2
+    printf 'Installing into %s\n' "$engine"
+    ( cd "$engine" && npm install --no-audit --no-fund )
+    printf '\nReady. Try:  carousels test\n'
+    ;;
+
+  test)
+    need_deps
+    node "$engine/scripts/selftest.mjs" "$@"
+    ;;
+
+  suggest)
+    need_deps
+    run_engine suggest-theme.mjs "$@"
+    ;;
+
+  check|validate)
+    need_deps
+    [ $# -gt 0 ] || die "Usage: carousels check <runId> [--strict]"
+    run="$1"; shift
+    run_engine validate-plan.mjs --run "$run" "$@"
+    ;;
+
+  render)
+    need_deps
+    [ $# -gt 0 ] || die "Usage: carousels render <runId> [--slide N]"
+    run="$1"; shift
+    run_engine render.mjs --run "$run" "$@"
+    ;;
+
+  preview)
+    need_deps
+    node "$engine/scripts/preview.mjs" "$@"
+    printf 'Stills are in %s/preview\n' "$engine"
+    ;;
+
+  gallery)
+    need_deps
+    run_engine gallery.mjs --out "$invoked_from/gallery.html" "$@"
+    ;;
+
+  studio)
+    need_deps
+    ( cd "$engine" && npx remotion studio "$@" )
+    ;;
+
+  -h|--help|help)
+    sed -n '3,18p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
+    ;;
+
+  *)
+    die "Unknown command \"$cmd\". Expected one of: setup, suggest, check, render, preview, gallery, studio, test"
+    ;;
+esac

@@ -1,0 +1,102 @@
+{
+  "runId": "notes-template",
+  "arcName": "education-notes-6slide",
+  "preset": "ig-portrait",
+  "format": "stills",
+  "theme": {
+    "name": "DishaPYQ Notes — Bilingual",
+    "archetype": "clinic",
+    "fonts": {
+      "display": "Noto Sans Devanagari",
+      "body": "Noto Sans Devanagari",
+      "utility": "Poppins"
+    },
+    "brand": {
+      "wordmark": "@dishapyq",
+      "accent": "#0F766E"
+    },
+    "motion": {
+      "personality": "measured",
+      "tempo": 1
+    }
+  },
+  "slides": [
+    {
+      "index": 1,
+      "beat": "COVER",
+      "role": "hook",
+      "copy": "विषय का मुख्य शीर्षक — 5 ज़रूरी बातें",
+      "props": {
+        "eyebrow": "EXAM NOTES • @DISHAPYQ",
+        "headline": "**संविधान के प्रमुख अनुच्छेद** — 5 मिनट में Revision",
+        "kicker": "RAS • REET • Patwar • RPSC PYQ Notes"
+      }
+    },
+    {
+      "index": 2,
+      "beat": "POINT 01",
+      "role": "listicle-item",
+      "copy": "पहला मुख्य बिंदु और तथ्य",
+      "props": {
+        "number": 1,
+        "total": 4,
+        "headline": "**अनुच्छेद 14** — विधि के समक्ष समता",
+        "body": "सभी नागरिकों को कानून के सामने समान अधिकार और समान संरक्षण प्राप्त है।"
+      }
+    },
+    {
+      "index": 3,
+      "beat": "COMPARE",
+      "role": "comparison",
+      "invert": true,
+      "copy": "दो अवधारणाओं की तुलना",
+      "props": {
+        "headline": "**मौलिक अधिकार** vs **नीति निर्देशक तत्व**",
+        "leftTitle": "मौलिक अधिकार (भाग 3)",
+        "left": [
+          "न्यायालय में प्रवर्तनीय (Justiciable)",
+          "व्यक्तिगत स्वतंत्रता पर केंद्रित"
+        ],
+        "rightTitle": "DPSP (भाग 4)",
+        "right": [
+          "न्यायालय में प्रवर्तनीय नहीं",
+          "कल्याणकारी राज्य का लक्ष्य"
+        ]
+      }
+    },
+    {
+      "index": 4,
+      "beat": "KEY FACT",
+      "role": "insight",
+      "copy": "परीक्षा के लिए महत्वपूर्ण तथ्य",
+      "props": {
+        "eyebrow": "EXAM PYQ FACT",
+        "headline": "डॉ. अंबेडकर ने **अनुच्छेद 32** को संविधान की आत्मा कहा",
+        "body": "संवैधानिक उपचारों का अधिकार सीधे सर्वोच्च न्यायालय जाने की शक्ति देता है।"
+      }
+    },
+    {
+      "index": 5,
+      "beat": "QUICK STAT",
+      "role": "stat",
+      "copy": "6 मौलिक अधिकार वर्तमान में लागू हैं",
+      "props": {
+        "value": "6",
+        "label": "वर्तमान मौलिक अधिकार (मूल रूप से 7 थे)",
+        "context": "44वें संविधान संशोधन (1978) द्वारा संपत्ति का अधिकार हटाया गया।"
+      }
+    },
+    {
+      "index": 6,
+      "beat": "SAVE & SHARE",
+      "role": "cta",
+      "copy": "Save & Share this revision note",
+      "props": {
+        "eyebrow": "@DISHAPYQ | DISHAPYQ.ONLINE",
+        "headline": "रोज़ाना ऐसे ही **PYQ Notes** के लिए जुड़ें",
+        "action": "Save & Share",
+        "note": "Daily Rajasthan & India GK Quizzes on dishapyq.online"
+      }
+    }
+  ]
+}

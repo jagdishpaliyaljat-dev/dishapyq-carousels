@@ -1,0 +1,62 @@
+name: Render Carousel
+
+on:
+  workflow_dispatch:
+    inputs:
+      runId:
+        description: "Run ID under ./carousels/<runId>/"
+        required: true
+        type: string
+      format:
+        description: "Output format (stills | video | both)"
+        required: false
+        default: "stills"
+        type: choice
+        options:
+          - stills
+          - video
+          - both
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+          cache-dependency-path: ".agent/skills/carousels/engine/package-lock.json"
+
+      - name: Install engine dependencies
+        working-directory: .agent/skills/carousels/engine
+        run: npm ci --no-audit --no-fund
+
+      - name: Typecheck engine
+        working-directory: .agent/skills/carousels/engine
+        run: npx tsc --noEmit
+
+      - name: Validate slideplan
+        run: |
+          node .agent/skills/carousels/engine/scripts/validate-plan.mjs \
+            --runs-dir ./carousels \
+            --run "${{ inputs.runId }}"
+
+      - name: Render carousel
+        run: |
+          mkdir -p "./output/${{ inputs.runId }}"
+          node .agent/skills/carousels/engine/scripts/render.mjs \
+            --runs-dir ./carousels \
+            --run "${{ inputs.runId }}" \
+            --format "${{ inputs.format }}" \
+            --out-dir "./output/${{ inputs.runId }}"
+
+      - name: Upload rendered output
+        uses: actions/upload-artifact@v4
+        with:
+          name: "carousel-${{ inputs.runId }}"
+          path: "output/${{ inputs.runId }}/"
+          retention-days: 7

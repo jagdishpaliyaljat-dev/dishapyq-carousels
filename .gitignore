@@ -1,0 +1,5 @@
+node_modules/
+.agent/skills/carousels/engine/node_modules/
+.agent/skills/carousels/engine/preview/
+output/
+*.log

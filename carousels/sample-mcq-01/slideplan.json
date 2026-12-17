@@ -1,0 +1,57 @@
+{
+  "runId": "sample-mcq-01",
+  "arcName": "mcq-quiz-2slide",
+  "preset": "ig-portrait",
+  "format": "stills",
+  "theme": {
+    "name": "DishaPYQ MCQ — Bilingual",
+    "archetype": "instrument",
+    "fonts": {
+      "display": "Noto Sans Devanagari",
+      "body": "Noto Sans Devanagari",
+      "utility": "Poppins"
+    },
+    "brand": {
+      "wordmark": "@dishapyq",
+      "accent": "#E85D04"
+    },
+    "motion": {
+      "personality": "snappy",
+      "tempo": 1
+    }
+  },
+  "slides": [
+    {
+      "index": 1,
+      "beat": "QUESTION",
+      "role": "mcq-question",
+      "copy": "राजस्थान की सबसे ऊँची पर्वत चोटी गुरु शिखर की ऊँचाई कितनी है?",
+      "props": {
+        "badge": "RAS / REET • RAJASTHAN GEOGRAPHY",
+        "question": "राजस्थान की सबसे ऊँची पर्वत चोटी **गुरु शिखर** की ऊँचाई कितनी है?",
+        "options": [
+          "1597 मीटर (1597 m)",
+          "1722 मीटर (1722 m)",
+          "1442 मीटर (1442 m)",
+          "1380 मीटर (1380 m)"
+        ],
+        "cta": "Comment your answer",
+        "footer": "@dishapyq | dishapyq.online"
+      }
+    },
+    {
+      "index": 2,
+      "beat": "ANSWER",
+      "role": "mcq-answer",
+      "copy": "1722 मीटर — गुरु शिखर (सिरोही)",
+      "props": {
+        "badge": "ANSWER & EXPLANATION",
+        "correctOption": "B",
+        "answerText": "1722 मीटर (1722 m)",
+        "explanation": "गुरु शिखर अरावली पर्वतमाला की सर्वोच्च चोटी है, जो सिरोही जिले के माउंट आबू में स्थित है। कर्नल जेम्स टॉड ने इसे 'संतों का शिखर' कहा था।",
+        "cta": "Save & Follow for Daily PYQs",
+        "footer": "@dishapyq | dishapyq.online"
+      }
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "runId": "mcq-template",
+  "arcName": "mcq-quiz-2slide",
+  "preset": "ig-portrait",
+  "format": "stills",
+  "theme": {
+    "name": "DishaPYQ MCQ — Bilingual",
+    "archetype": "instrument",
+    "fonts": {
+      "display": "Noto Sans Devanagari",
+      "body": "Noto Sans Devanagari",
+      "utility": "Poppins"
+    },
+    "brand": {
+      "wordmark": "@dishapyq",
+      "accent": "#E85D04"
+    },
+    "motion": {
+      "personality": "snappy",
+      "tempo": 1
+    }
+  },
+  "slides": [
+    {
+      "index": 1,
+      "beat": "QUESTION",
+      "role": "mcq-question",
+      "copy": "प्रश्न यहाँ लिखें (Question in Hindi + English)",
+      "props": {
+        "badge": "EXAM • TOPIC",
+        "question": "यहाँ **बोल्ड प्रश्न** लिखें (Hindi + English supported)",
+        "options": [
+          "विकल्प A (Option A)",
+          "विकल्प B (Option B)",
+          "विकल्प C (Option C)",
+          "विकल्प D (Option D)"
+        ],
+        "cta": "Comment your answer",
+        "footer": "@dishapyq | dishapyq.online"
+      }
+    },
+    {
+      "index": 2,
+      "beat": "ANSWER",
+      "role": "mcq-answer",
+      "copy": "सही उत्तर और संक्षिप्त व्याख्या",
+      "props": {
+        "badge": "ANSWER & EXPLANATION",
+        "correctOption": "B",
+        "answerText": "विकल्प B — सही उत्तर यहाँ",
+        "explanation": "संक्षिप्त व्याख्या यहाँ लिखें ताकि छात्र concept को जल्दी समझ सकें।",
+        "cta": "Save & Follow for Daily PYQs",
+        "footer": "@dishapyq | dishapyq.online"
+      }
+    }
+  ]
+}
