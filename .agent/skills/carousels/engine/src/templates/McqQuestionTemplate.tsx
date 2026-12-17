@@ -4,11 +4,10 @@ import { SlideProps } from '../types';
 import { timeline, fadeUp, popIn } from '../theme/motion';
 import { Canvas } from '../primitives/Canvas';
 import { Region } from '../primitives/Region';
-import { Display, Label } from '../primitives/Type';
-import { MotifLayer } from '../primitives/Marks';
+import { Label } from '../primitives/Type';
 import { Chrome } from '../primitives/Chrome';
-import { bodyFont, bodyWeight, utilityFont, utilityWeight } from '../theme/resolveTheme';
-import { CANVAS, GRID, S, TRACKING, ux, uy } from '../theme/scale';
+import { bodyFont, bodyWeight, displayFont, displayWeight, utilityFont, utilityWeight } from '../theme/resolveTheme';
+import { CANVAS, GRID, S, TRACKING } from '../theme/scale';
 import { alpha } from '../theme/contrast';
 
 interface NormalizedOption {
@@ -65,8 +64,21 @@ export const McqQuestionTemplate: React.FC<SlideProps> = ({ slide, theme, totalS
   const radius = theme.archetype.radius === 999 ? 16 : Math.max(8, theme.archetype.radius);
   const bodyFamily = bodyFont(theme);
   const bodyW = bodyWeight(theme);
+  const dispFamily = displayFont(theme);
+  const dispW = Math.max(displayWeight(theme), 700);
   const utilFamily = utilityFont(theme);
   const utilW = utilityWeight(theme);
+
+  const renderRichText = (raw: string) =>
+    raw.split(/(\*\*[^*]+\*\*)/g).map((part, i) =>
+      part.startsWith('**') && part.endsWith('**') ? (
+        <span key={i} style={{ color: theme.palette.accent }}>
+          {part.slice(2, -2)}
+        </span>
+      ) : (
+        <React.Fragment key={i}>{part}</React.Fragment>
+      )
+    );
 
   // Grid regions scale cleanly across all 3 presets
   const badgeRow = isLandscape ? 0.9 : 0.85;
@@ -122,30 +134,30 @@ export const McqQuestionTemplate: React.FC<SlideProps> = ({ slide, theme, totalS
         </div>
       </Region>
 
-      {/* Bold Question */}
+      {/* Bold Question — generous line-height & padding so Devanagari matras never clip */}
       <Region c={0} r={qRow} cs={12} rs={qRows}>
         <div
           style={{
             paddingInline: margin,
+            paddingTop: 10,
             height: '100%',
             display: 'flex',
             alignItems: 'center',
+            ...fadeUp(frame, t.at(140, 340), t.ease),
           }}
         >
-          <Display
-            text={question}
-            theme={theme}
-            t={t}
-            frame={frame}
-            box={{
-              width: contentW,
-              height: uy(qRows),
-              maxLines: isLandscape ? 3 : 4,
+          <div
+            style={{
+              fontFamily: dispFamily,
+              fontWeight: dispW,
+              fontSize: isLandscape ? 42 : isCompact ? 48 : 54,
+              lineHeight: 1.32,
+              color: theme.palette.fieldInk,
+              width: '100%',
             }}
-            ladder="display"
-            surface="field"
-            beat={1}
-          />
+          >
+            {renderRichText(question)}
+          </div>
         </div>
       </Region>
 
@@ -256,7 +268,6 @@ export const McqQuestionTemplate: React.FC<SlideProps> = ({ slide, theme, totalS
         </div>
       </Region>
 
-      <MotifLayer theme={theme} t={t} frame={frame} zone="top-right" on="field" />
       <Chrome
         theme={theme}
         t={t}

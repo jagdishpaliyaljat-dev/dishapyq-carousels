@@ -4,11 +4,10 @@ import { SlideProps } from '../types';
 import { timeline, fadeUp, popIn } from '../theme/motion';
 import { Canvas } from '../primitives/Canvas';
 import { Region } from '../primitives/Region';
-import { Display, Label } from '../primitives/Type';
-import { MotifLayer } from '../primitives/Marks';
+import { Label } from '../primitives/Type';
 import { Chrome } from '../primitives/Chrome';
-import { bodyFont, bodyWeight, utilityFont, utilityWeight } from '../theme/resolveTheme';
-import { CANVAS, GRID, S, TRACKING, uy } from '../theme/scale';
+import { bodyFont, bodyWeight, displayFont, displayWeight, utilityFont, utilityWeight } from '../theme/resolveTheme';
+import { CANVAS, GRID, TRACKING } from '../theme/scale';
 import { alpha } from '../theme/contrast';
 
 /**
@@ -39,6 +38,8 @@ export const McqAnswerTemplate: React.FC<SlideProps> = ({ slide, theme, totalSli
 
   const bodyFamily = bodyFont(theme);
   const bodyW = bodyWeight(theme);
+  const dispFamily = displayFont(theme);
+  const dispW = Math.max(displayWeight(theme), 700);
   const utilFamily = utilityFont(theme);
   const utilW = utilityWeight(theme);
 
@@ -129,20 +130,17 @@ export const McqAnswerTemplate: React.FC<SlideProps> = ({ slide, theme, totalSli
             >
               {correctOption ? `✓ CORRECT ANSWER: ${correctOption}` : '✓ CORRECT ANSWER'}
             </div>
-            <Display
-              text={answerText}
-              theme={theme}
-              t={t}
-              frame={frame}
-              box={{
-                width: contentW - (isLandscape ? 52 : 68),
-                height: uy(ansRows) - (isLandscape ? 64 : 96),
-                maxLines: isLandscape ? 2 : 3,
+            <div
+              style={{
+                fontFamily: dispFamily,
+                fontWeight: dispW,
+                fontSize: isLandscape ? 46 : isCompact ? 54 : 62,
+                lineHeight: 1.28,
+                color: theme.palette.accentInk,
               }}
-              ladder="display"
-              surface="accent"
-              beat={1}
-            />
+            >
+              {answerText}
+            </div>
           </div>
         </div>
       </Region>
@@ -245,7 +243,6 @@ export const McqAnswerTemplate: React.FC<SlideProps> = ({ slide, theme, totalSli
         </div>
       </Region>
 
-      <MotifLayer theme={theme} t={t} frame={frame} zone="bottom-right" on="field" />
       <Chrome
         theme={theme}
         t={t}
