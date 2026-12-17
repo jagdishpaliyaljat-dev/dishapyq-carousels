@@ -98,7 +98,7 @@ export const McqQuestionTemplate: React.FC<SlideProps> = ({ slide, theme, totalS
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            ...fadeUp(frame, t.at(80, 320)),
+            ...fadeUp(frame, t.at(80, 320), t.ease),
           }}
         >
           <div
@@ -171,7 +171,7 @@ export const McqQuestionTemplate: React.FC<SlideProps> = ({ slide, theme, totalS
                 border: `2px solid ${alpha(theme.palette.fieldInk, 0.16)}`,
                 borderRadius: radius,
                 padding: `${optionPadY}px ${optionPadX}px`,
-                ...fadeUp(frame, t.at(240 + idx * 70, 340)),
+                ...fadeUp(frame, t.at(240 + idx * 70, 340), t.ease),
               }}
             >
               <div
@@ -256,7 +256,7 @@ export const McqQuestionTemplate: React.FC<SlideProps> = ({ slide, theme, totalS
         </div>
       </Region>
 
-      <MotifLayer theme={theme} t={t} frame={frame} zone="top-right" surface="field" />
+      <MotifLayer theme={theme} t={t} frame={frame} zone="top-right" on="field" />
       <Chrome
         theme={theme}
         t={t}

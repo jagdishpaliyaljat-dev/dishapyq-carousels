@@ -71,7 +71,7 @@ export const McqAnswerTemplate: React.FC<SlideProps> = ({ slide, theme, totalSli
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
-            ...fadeUp(frame, t.at(80, 320)),
+            ...fadeUp(frame, t.at(80, 320), t.ease),
           }}
         >
           <div
@@ -167,7 +167,7 @@ export const McqAnswerTemplate: React.FC<SlideProps> = ({ slide, theme, totalSli
               flexDirection: 'column',
               justifyContent: 'center',
               gap: isLandscape ? 10 : 16,
-              ...fadeUp(frame, t.at(300, 360)),
+              ...fadeUp(frame, t.at(300, 360), t.ease),
             }}
           >
             <div
@@ -245,7 +245,7 @@ export const McqAnswerTemplate: React.FC<SlideProps> = ({ slide, theme, totalSli
         </div>
       </Region>
 
-      <MotifLayer theme={theme} t={t} frame={frame} zone="bottom-right" surface="field" />
+      <MotifLayer theme={theme} t={t} frame={frame} zone="bottom-right" on="field" />
       <Chrome
         theme={theme}
         t={t}
